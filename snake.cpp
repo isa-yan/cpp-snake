@@ -1,10 +1,22 @@
 #include "raylib.h"
+#include <array>
 
 /*
 cd ~/Projects/snakecpp
 g++ snake.cpp -o snake -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 && ./snake
 */
 
+typedef struct{
+    int x;
+    int y;
+}cell;
+
+
+typedef struct{
+    cell playerPosition;
+    int length;
+    bool isDead;
+}player;
 
 
 int main(void)
@@ -15,7 +27,7 @@ int main(void)
     InitWindow(screenWidth,screenHeight,"snake");
     SetTargetFPS(60);
 
-    Vector2 position {0,0};
+    Vector2 position {40,40};
     Vector2 size {10,10};
 
     while (!WindowShouldClose()){
@@ -50,3 +62,25 @@ int main(void)
     return 0;
 
 }
+
+
+/*BRAINSTORMING AHHHHHH
+
+snake itself:
+    needs:
+        - length
+        - head
+            - needs position
+        - previous position
+            - 2d array
+    can be remembered through a class/struct
+
+    grid:
+        - 2d array?
+
+    idea:
+        - 2d array represents snake head position
+            - each body section follows position of the one ahead of it
+
+
+*/
