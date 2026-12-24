@@ -6,17 +6,16 @@ cd ~/Projects/snakecpp
 g++ snake.cpp -o snake -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 && ./snake
 */
 
-typedef struct{
+struct cell{
     int x;
     int y;
-}cell;
+};
 
-
-typedef struct{
-    cell playerPosition;
+struct Player{
+    cell position;
     int length;
     bool isDead;
-}player;
+};
 
 
 int main(void)
@@ -27,8 +26,10 @@ int main(void)
     InitWindow(screenWidth,screenHeight,"snake");
     SetTargetFPS(60);
 
-    Vector2 position {40,40};
+
     Vector2 size {10,10};
+
+    Player player{};
 
     while (!WindowShouldClose()){
         bool isDown = IsKeyPressed(KEY_DOWN);
@@ -37,19 +38,19 @@ int main(void)
         bool isUp = IsKeyPressed(KEY_UP);
         
         if(isDown){
-            position.y+=3.0f;
+            player.position.y+=3.0f;
         }else if(isUp){
-            position.y-=3.0f;
+            player.position.y-=3.0f;
         }else if(isRight){
-            position.x+=3.0f;
+            player.position.x+=3.0f;
         }else if(isLeft){
-            position.x-=3.0f;
+            player.position.x-=3.0f;
         }
 
 
         BeginDrawing();
 
-            DrawRectangleV(position,size,BLUE);
+            DrawRectangle(player.position.x,player.position.y,10,10,BLUE);
 
 
 
@@ -81,6 +82,7 @@ snake itself:
     idea:
         - 2d array represents snake head position
             - each body section follows position of the one ahead of it
-
+    
+    instead of array exactly maybe use a struct to represent x and y so it's easier to manipulate
 
 */
